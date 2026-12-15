@@ -12,7 +12,7 @@ class TopicService extends Service {
     }
     async getDataCount(): Promise<number> {
         let countR = 0;
-        const saved = localStorage.getItem('tc');
+        const saved = sessionStorage.getItem('tc');
         if (!saved || saved.length === 0) {
             const { count, error } = await this.client.from(this.table).select('*', { count: 'exact', head: true });
             if (error) {
@@ -20,10 +20,10 @@ class TopicService extends Service {
             }
             if (count) {
                 countR = count;
-                localStorage.setItem('tc', count.toString());
+                sessionStorage.setItem('tc', count.toString());
             }
         }
-        countR = parseInt(localStorage.getItem('tc')!!);
+        countR = parseInt(sessionStorage.getItem('tc')!!);
         return countR;
     }
 

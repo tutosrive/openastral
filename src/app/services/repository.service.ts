@@ -12,7 +12,7 @@ class RepositoryService extends Service {
 
     async getDataCount(): Promise<number> {
         let countR = 0;
-        const saved = localStorage.getItem('rc');
+        const saved = sessionStorage.getItem('rc');
         if (!saved || saved.length === 0) {
             const { count, error } = await this.client.from('repository').select('*', { count: 'exact', head: true });
             if (error) {
@@ -20,10 +20,10 @@ class RepositoryService extends Service {
             }
             if (count) {
                 countR = count;
-                localStorage.setItem('rc', count.toString());
+                sessionStorage.setItem('rc', count.toString());
             }
         }
-        countR = parseInt(localStorage.getItem('rc')!!);
+        countR = parseInt(sessionStorage.getItem('rc')!!);
         return countR;
     }
     async getDataCountByTags(tags: Array<string>): Promise<number> {
